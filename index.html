@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TRAFFIC DODGE // TELEMETRY EDITION</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121316'/%3E%3Crect x='18' y='10' width='28' height='44' rx='8' fill='%23facc15' stroke='%23f4f1ea' stroke-width='3'/%3E%3Crect x='23' y='20' width='18' height='12' rx='3' fill='%230f172a'/%3E%3C/svg%3E">
     <!-- Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <!-- Fonts: Be Vietnam Pro & JetBrains Mono (Full Vietnamese Support) -->
@@ -129,6 +128,8 @@
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
+        .mode-sub, .mode-led { display: none !important; }
+        #mode-selector .font-display { font-size: 12px; line-height: 1.2; }
         .spinner {
             animation: spinGear 0.9s linear infinite;
         }
@@ -144,6 +145,8 @@
             background: #F5B800;
         }
     </style>
+    <!-- Tailwind CSS đã biên dịch sẵn (thay cho cdn.tailwindcss.com) -->
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-3{bottom:.75rem}.left-0{left:0}.left-1\/2{left:50%}.left-2{left:.5rem}.right-0{right:0}.right-2{right:.5rem}.top-0{top:0}.top-2{top:.5rem}.top-full{top:100%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1\.5{margin-bottom:.375rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-0\.5{margin-left:.125rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-full{height:100%}.max-h-\[185px\]{max-height:185px}.max-h-\[34vh\]{max-height:34vh}.w-2\.5{width:.625rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-\[395px\]{max-width:395px}.max-w-md{max-width:28rem}.max-w-xs{max-width:20rem}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-x-2>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(2px*var(--tw-divide-x-reverse));border-left-width:calc(2px*(1 - var(--tw-divide-x-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-\[\#121316\]>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(18 19 22/var(--tw-divide-opacity,1))}.divide-\[\#D6D1C4\]>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(214 209 196/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-\[2px\]{border-radius:2px}.rounded-\[3px\]{border-radius:3px}.rounded-\[4px\]{border-radius:4px}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#121316\]{--tw-border-opacity:1;border-color:rgb(18 19 22/var(--tw-border-opacity,1))}.border-\[\#2C3038\]{--tw-border-opacity:1;border-color:rgb(44 48 56/var(--tw-border-opacity,1))}.border-\[\#3F4451\]{--tw-border-opacity:1;border-color:rgb(63 68 81/var(--tw-border-opacity,1))}.border-\[\#525866\]{--tw-border-opacity:1;border-color:rgb(82 88 102/var(--tw-border-opacity,1))}.border-\[\#F4F1EA\]{--tw-border-opacity:1;border-color:rgb(244 241 234/var(--tw-border-opacity,1))}.border-\[\#F4F1EA\]\/70{border-color:hsla(42,31%,94%,.7)}.border-\[\#F5B800\]{--tw-border-opacity:1;border-color:rgb(245 184 0/var(--tw-border-opacity,1))}.bg-\[\#121316\]{--tw-bg-opacity:1;background-color:rgb(18 19 22/var(--tw-bg-opacity,1))}.bg-\[\#121316\]\/80{background-color:rgba(18,19,22,.8)}.bg-\[\#121316\]\/85{background-color:rgba(18,19,22,.85)}.bg-\[\#1B1D22\]{--tw-bg-opacity:1;background-color:rgb(27 29 34/var(--tw-bg-opacity,1))}.bg-\[\#2A9D8F\]{--tw-bg-opacity:1;background-color:rgb(42 157 143/var(--tw-bg-opacity,1))}.bg-\[\#2C3038\]{--tw-bg-opacity:1;background-color:rgb(44 48 56/var(--tw-bg-opacity,1))}.bg-\[\#E63946\]{--tw-bg-opacity:1;background-color:rgb(230 57 70/var(--tw-bg-opacity,1))}.bg-\[\#E7E3D8\]{--tw-bg-opacity:1;background-color:rgb(231 227 216/var(--tw-bg-opacity,1))}.bg-\[\#F4F1EA\]{--tw-bg-opacity:1;background-color:rgb(244 241 234/var(--tw-bg-opacity,1))}.bg-\[\#F5B800\]{--tw-bg-opacity:1;background-color:rgb(245 184 0/var(--tw-bg-opacity,1))}.bg-\[\#F5B800\]\/30{background-color:rgba(245,184,0,.3)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pr-1{padding-right:.25rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.35\]{line-height:1.35}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.5\]{line-height:1.5}.leading-none{line-height:1}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#121316\]{--tw-text-opacity:1;color:rgb(18 19 22/var(--tw-text-opacity,1))}.text-\[\#121316\]\/80{color:rgba(18,19,22,.8)}.text-\[\#2A9D8F\]{--tw-text-opacity:1;color:rgb(42 157 143/var(--tw-text-opacity,1))}.text-\[\#525866\]{--tw-text-opacity:1;color:rgb(82 88 102/var(--tw-text-opacity,1))}.text-\[\#6B7280\]{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-\[\#9CA3AF\]{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-\[\#E5E7EB\]{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-\[\#E63946\]{--tw-text-opacity:1;color:rgb(230 57 70/var(--tw-text-opacity,1))}.text-\[\#F4F1EA\]{--tw-text-opacity:1;color:rgb(244 241 234/var(--tw-text-opacity,1))}.text-\[\#F5B800\]{--tw-text-opacity:1;color:rgb(245 184 0/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-\[4px_4px_0_\#000\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[4px_4px_0_\#000\]{--tw-shadow:4px 4px 0 #000;--tw-shadow-colored:4px 4px 0 var(--tw-shadow-color)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:border-\[\#9CA3AF\]:hover{--tw-border-opacity:1;border-color:rgb(156 163 175/var(--tw-border-opacity,1))}.hover\:bg-\[\#D62839\]:hover{--tw-bg-opacity:1;background-color:rgb(214 40 57/var(--tw-bg-opacity,1))}.hover\:bg-\[\#DCD7CA\]:hover{--tw-bg-opacity:1;background-color:rgb(220 215 202/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FFC719\]:hover{--tw-bg-opacity:1;background-color:rgb(255 199 25/var(--tw-bg-opacity,1))}.hover\:text-\[\#F4F1EA\]:hover{--tw-text-opacity:1;color:rgb(244 241 234/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-\[\#F5B800\]:focus{--tw-border-opacity:1;border-color:rgb(245 184 0/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:left-3{left:.75rem}.sm\:right-3{right:.75rem}.sm\:top-3{top:.75rem}.sm\:p-5{padding:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style>
 </head>
 <body>
 
@@ -154,66 +157,33 @@
     <!-- =================================================================== -->
     <!-- HUD TRONG LÚC CHƠI (TỐI GIẢN TỐI ĐA, KHÔNG CHE TẦM NHÌN ĐƯỜNG ĐUA) -->
     <!-- =================================================================== -->
-    <div id="hud" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-between p-3 sm:p-5 z-10">
-        <!-- Hàng trên cùng: Cụm Telemetry Trái & Cụm Đồng Hồ Phải -->
-        <div class="w-full max-w-5xl mx-auto flex justify-between items-start gap-2">
-            <!-- GÓC TRÊN TRÁI: Điểm số lớn tabular-nums + Combo badge -->
-            <div class="bg-[#121316] border-2 border-[#F4F1EA] rounded-[4px] px-3 py-2.5 shadow-[4px_4px_0_#000] min-w-[145px] sm:min-w-[175px]">
-                <div class="flex items-center justify-between gap-3 border-b border-[#2C3038] pb-1.5 mb-1.5">
-                    <span class="font-condensed text-[11px] font-extrabold tracking-[0.08em] text-[#9CA3AF] uppercase leading-[1.3]">ĐIỂM SỐ</span>
-                    <span id="hud-mode-tag" class="font-condensed text-[10px] font-extrabold bg-[#F5B800] text-[#121316] px-1.5 py-0.5 rounded-[2px] uppercase leading-[1.3]">CỔ ĐIỂN</span>
-                </div>
-                <div class="flex items-baseline justify-between gap-2">
-                    <div id="score-display" class="font-mono-num text-2xl sm:text-4xl font-extrabold text-[#F4F1EA] leading-[1.15] tracking-tight">
-                        00000
-                    </div>
-                    <div id="combo-badge" class="hidden bg-[#E63946] text-[#F4F1EA] font-mono-num text-xs sm:text-sm font-extrabold px-1.5 py-0.5 rounded-[2px] border border-[#F4F1EA] leading-[1.25]">
-                        x<span id="combo-val">1</span>
-                    </div>
-                </div>
-                <!-- Khu vực hiện thông báo Near Miss gọn gàng ngay dưới bảng điểm -->
-                <div id="floating-popups" class="relative min-h-[22px] mt-1.5 overflow-visible"></div>
+    <div id="hud" class="hidden absolute inset-0 pointer-events-none z-10">
+        <!-- Một hàng duy nhất: điểm (trái) | thời gian (giữa) | tốc độ + nút (phải) -->
+        <div class="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 flex items-start justify-between gap-2">
+            <div class="relative bg-[#121316]/80 border border-[#F4F1EA]/70 rounded-[4px] px-2.5 py-1 flex items-center gap-2">
+                <span id="score-display" class="font-mono-num text-lg sm:text-xl font-extrabold text-[#F4F1EA] leading-[1.2] tracking-tight">00000</span>
+                <span id="combo-badge" class="hidden bg-[#E63946] text-[#F4F1EA] font-mono-num text-[11px] font-extrabold px-1.5 rounded-[2px] leading-[1.5]">x<span id="combo-val">1</span></span>
+                <div id="floating-popups" class="absolute left-0 top-full mt-1 whitespace-nowrap"></div>
             </div>
 
-            <!-- GÓC TRÊN PHẢI: Đồng hồ đếm ngược / Tốc độ + Nút chức năng gọn -->
-            <div class="flex flex-col items-end gap-2">
-                <div class="flex items-stretch gap-1.5">
-                    <!-- Ô Thời gian (30s/45s/60s) HOẶC Tốc độ & Quãng đường (Cổ điển) -->
-                    <div id="timer-box" class="hidden bg-[#E63946] border-2 border-[#F4F1EA] rounded-[4px] px-3 py-2 shadow-[4px_4px_0_#000] text-right">
-                        <div class="font-condensed text-[10px] font-extrabold tracking-[0.08em] text-[#F4F1EA]/95 uppercase leading-[1.3]">THỜI GIAN</div>
-                        <div id="hud-timer" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-[#F4F1EA] leading-[1.15] mt-0.5">
-                            30.0s
-                        </div>
-                    </div>
+            <div id="timer-box" class="hidden absolute left-1/2 -translate-x-1/2 top-0 bg-[#E63946] border border-[#F4F1EA] rounded-[4px] px-3 py-1">
+                <span id="hud-timer" class="font-mono-num text-lg sm:text-xl font-extrabold text-[#F4F1EA] leading-[1.2]">30.0s</span>
+            </div>
 
-                    <div id="telemetry-speed-box" class="bg-[#121316] border-2 border-[#F4F1EA] rounded-[4px] px-3 py-2 shadow-[4px_4px_0_#000] text-right">
-                        <div class="font-condensed text-[10px] font-extrabold tracking-[0.08em] text-[#9CA3AF] uppercase leading-[1.3]">TỐC ĐỘ // KM/H</div>
-                        <div class="flex items-baseline justify-end gap-1.5 mt-0.5">
-                            <span id="hud-speed" class="font-mono-num text-xl sm:text-2xl font-extrabold text-[#F5B800] leading-[1.15]">000</span>
-                            <span id="hud-dist-inline" class="font-mono-num text-[11px] font-bold text-[#9CA3AF] leading-[1.25]">0m</span>
-                        </div>
-                    </div>
+            <div class="flex items-center gap-1.5">
+                <div class="bg-[#121316]/80 border border-[#F4F1EA]/70 rounded-[4px] px-2 py-1 leading-[1.2]">
+                    <span id="hud-speed" class="font-mono-num text-base sm:text-lg font-extrabold text-[#F5B800]">000</span><span class="font-condensed text-[9px] font-extrabold text-[#9CA3AF] ml-0.5">KM/H</span>
                 </div>
-
-                <!-- Thanh nút điều khiển nhanh (AI Theme, Âm thanh, Tạm dừng) -->
-                <div class="flex items-center gap-1.5 pointer-events-auto">
-                    <button id="btn-ai-theme-hud" class="ms-btn-dark bg-[#1B1D22] hover:bg-[#262930] text-[#F5B800] px-2.5 py-1.5 text-xs font-condensed font-extrabold tracking-wider uppercase flex items-center gap-1.5 leading-[1.3] cursor-pointer" title="Đổi họa tiết tường bằng AI">
-                        <span id="ai-spinner-hud" class="hidden spinner inline-block w-3 h-3 border-2 border-[#F5B800] border-t-transparent rounded-full"></span>
-                        <span>TƯỜNG AI</span>
-                    </button>
-                    <button id="btn-sound" class="ms-btn-dark bg-[#1B1D22] hover:bg-[#262930] text-[#F4F1EA] px-2.5 py-1.5 text-xs font-condensed font-extrabold uppercase leading-[1.3] cursor-pointer">
-                        ÂM:BẬT
-                    </button>
-                    <button id="btn-pause" class="ms-btn-dark bg-[#F5B800] text-[#121316] border-[#121316] px-2.5 py-1.5 text-xs font-mono-num font-extrabold uppercase leading-[1.3] cursor-pointer">
-                        II
-                    </button>
+                <div class="flex items-center gap-1 pointer-events-auto">
+                    <button id="btn-sound" title="Âm thanh" class="ms-btn-dark bg-[#1B1D22] text-[#F4F1EA] w-8 h-8 text-sm leading-none cursor-pointer">🔊</button>
+                    <button id="btn-pause" title="Tạm dừng (P / Esc)" class="ms-btn-dark bg-[#F5B800] text-[#121316] border-[#121316] w-8 h-8 text-xs font-mono-num font-extrabold leading-none cursor-pointer">II</button>
+                    <button id="btn-exit" title="Thoát ra menu" class="ms-btn-dark bg-[#E63946] text-[#F4F1EA] w-8 h-8 text-sm font-extrabold leading-none cursor-pointer">✕</button>
                 </div>
             </div>
         </div>
 
-        <!-- Thông báo trạng thái nhỏ ở cạnh dưới -->
-        <div class="w-full flex justify-center">
-            <div id="toast-msg" class="px-3.5 py-1.5 rounded-[3px] bg-[#121316] text-[#F5B800] border-2 border-[#F5B800] font-condensed text-xs font-extrabold tracking-wider uppercase leading-[1.35] opacity-0 transition-opacity duration-200">
+        <div class="absolute bottom-3 left-0 right-0 flex justify-center">
+            <div id="toast-msg" class="px-3 py-1 rounded-[3px] bg-[#121316] text-[#F5B800] border border-[#F5B800] font-condensed text-xs font-extrabold tracking-wider uppercase leading-[1.35] opacity-0 transition-opacity duration-300">
                 HỆ THỐNG SẴN SÀNG
             </div>
         </div>
@@ -242,29 +212,24 @@
     <!-- MÀN HÌNH CHÍNH (START OVERLAY - SWISS MOTORSPORT PIT WALL)          -->
     <!-- Đặt gọn gàng lệch trái trên nền canvas 3D đang chạy demo phía sau    -->
     <!-- =================================================================== -->
-    <div id="start-screen" class="absolute inset-0 pointer-events-none flex flex-col justify-between p-4 sm:p-7 z-20 overflow-y-auto">
+    <div id="start-screen" class="absolute inset-0 pointer-events-none flex items-center p-3 z-20 overflow-hidden">
+        <div id="start-inner" class="w-full max-w-5xl mx-auto">
         <!-- Header Tem Xe Đua Cổ Điển -->
-        <div class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
-            <div class="bg-[#121316] border-2 border-[#F4F1EA] rounded-[4px] px-3.5 py-2.5 shadow-[5px_5px_0_#000]">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+            <div class="bg-[#121316] border-2 border-[#F4F1EA] rounded-[4px] px-3 py-1.5 shadow-[4px_4px_0_#000]">
                 <div class="flex items-center gap-2">
                     <span class="inline-block w-2.5 h-2.5 bg-[#E63946]"></span>
                     <span class="font-condensed text-[11px] font-extrabold tracking-[0.14em] text-[#F5B800] uppercase leading-[1.3]">CHẶNG 04 // CAO TỐC HAI CHIỀU</span>
                 </div>
-                <h1 class="font-display text-2xl sm:text-4xl text-[#F4F1EA] uppercase leading-[1.2] mt-1">
+                <h1 class="font-display text-xl sm:text-2xl text-[#F4F1EA] uppercase leading-[1.2]">
                     TRAFFIC <span class="text-[#F5B800]">DODGE</span> 3D
                 </h1>
             </div>
 
-            <!-- Nút AI Wall Texture ở góc phải màn hình chính -->
-            <button id="btn-ai-theme-menu" class="ms-btn-dark bg-[#121316] hover:bg-[#1E2026] text-[#F4F1EA] px-3 py-2 text-xs font-condensed font-extrabold uppercase tracking-wider leading-[1.3] flex items-center gap-2 cursor-pointer">
-                <span id="ai-spinner-menu" class="hidden spinner inline-block w-3.5 h-3.5 border-2 border-[#F5B800] border-t-transparent rounded-full"></span>
-                <span class="w-2 h-2 bg-[#F5B800]"></span>
-                <span>ĐỔI TƯỜNG AI</span>
-            </button>
         </div>
 
         <!-- Bảng Điều Khiển Chính Đặt Lệch Trái (Để lộ làn đường 3D bên phải) -->
-        <div class="w-full max-w-5xl mx-auto my-auto py-3 flex justify-start">
+        <div class="w-full py-2 flex justify-start">
             <div class="ms-panel w-full max-w-[395px] pointer-events-auto overflow-hidden">
                 <div class="hazard-bar"></div>
 
@@ -279,14 +244,13 @@
                 </div>
 
                 <!-- NGĂN 1: CÀI ĐẶT TÊN + CHẾ ĐỘ + NÚT BẮT ĐẦU -->
-                <div id="panel-setup" class="p-4 sm:p-5 space-y-4">
+                <div id="panel-setup" class="p-3 space-y-2.5">
                     <!-- Ô nhập tên tay đua -->
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label for="player-name-input" class="font-condensed text-[11px] font-extrabold text-[#F5B800] uppercase tracking-wider leading-[1.3]">
                                 TÊN TAY ĐUA
                             </label>
-                            <span class="font-mono-num text-[10px] text-[#9CA3AF] leading-[1.3]">TỐI ĐA 14 KÝ TỰ</span>
                         </div>
                         <input
                             id="player-name-input"
@@ -302,8 +266,8 @@
                         <div class="font-condensed text-[11px] font-extrabold text-[#F5B800] uppercase tracking-wider leading-[1.3] mb-1.5">
                             CHẾ ĐỘ THI ĐẤU
                         </div>
-                        <div class="grid grid-cols-2 gap-2" id="mode-selector">
-                            <button data-mode="classic" class="mode-btn active bg-[#F5B800] text-[#121316] border-2 border-[#F4F1EA] rounded-[4px] p-2.5 text-left cursor-pointer transition-colors">
+                        <div class="grid grid-cols-4 gap-1.5" id="mode-selector">
+                            <button data-mode="classic" class="mode-btn active bg-[#F5B800] text-[#121316] border-2 border-[#F4F1EA] rounded-[4px] p-1.5 text-left cursor-pointer transition-colors">
                                 <div class="flex items-center justify-between">
                                     <span class="font-display text-sm uppercase leading-[1.3]">CỔ ĐIỂN</span>
                                     <span class="mode-led w-2.5 h-2.5 bg-[#E63946] border border-[#121316]"></span>
@@ -311,7 +275,7 @@
                                 <div class="mode-sub font-condensed text-[11px] font-bold text-[#121316]/80 leading-[1.3] mt-0.5">SINH TỒN • 1 VA CHẠM</div>
                             </button>
 
-                            <button data-mode="30s" class="mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-2.5 text-left cursor-pointer transition-colors">
+                            <button data-mode="30s" class="mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-1.5 text-left cursor-pointer transition-colors">
                                 <div class="flex items-center justify-between">
                                     <span class="font-display text-sm uppercase leading-[1.3]">30 GIÂY</span>
                                     <span class="mode-led w-2.5 h-2.5 bg-[#2C3038] border border-[#525866]"></span>
@@ -319,7 +283,7 @@
                                 <div class="mode-sub font-condensed text-[11px] font-bold text-[#9CA3AF] leading-[1.3] mt-0.5">ĐUA NƯỚC RÚT</div>
                             </button>
 
-                            <button data-mode="45s" class="mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-2.5 text-left cursor-pointer transition-colors">
+                            <button data-mode="45s" class="mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-1.5 text-left cursor-pointer transition-colors">
                                 <div class="flex items-center justify-between">
                                     <span class="font-display text-sm uppercase leading-[1.3]">45 GIÂY</span>
                                     <span class="mode-led w-2.5 h-2.5 bg-[#2C3038] border border-[#525866]"></span>
@@ -327,7 +291,7 @@
                                 <div class="mode-sub font-condensed text-[11px] font-bold text-[#9CA3AF] leading-[1.3] mt-0.5">TĂNG TỐC TRUNG BÌNH</div>
                             </button>
 
-                            <button data-mode="60s" class="mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-2.5 text-left cursor-pointer transition-colors">
+                            <button data-mode="60s" class="mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-1.5 text-left cursor-pointer transition-colors">
                                 <div class="flex items-center justify-between">
                                     <span class="font-display text-sm uppercase leading-[1.3]">60 GIÂY</span>
                                     <span class="mode-led w-2.5 h-2.5 bg-[#2C3038] border border-[#525866]"></span>
@@ -338,24 +302,24 @@
                     </div>
 
                     <!-- Chỉ thị luật chơi dạng bảng thông số -->
-                    <div id="mode-rule-hint" class="bg-[#1B1D22] border-l-4 border-[#F5B800] px-3 py-2 font-condensed text-xs font-semibold text-[#E5E7EB] leading-[1.4]">
+                    <div id="mode-rule-hint" class="bg-[#1B1D22] border-l-4 border-[#F5B800] px-2.5 py-1 font-condensed text-[11px] font-semibold text-[#E5E7EB] leading-[1.35]">
                         CỔ ĐIỂN: Chạy vô tận ghi điểm. Va chạm xe khác sẽ kết thúc lượt đua ngay lập tức.
                     </div>
 
                     <!-- Nút BẮT ĐẦU lớn tương phản cao -->
-                    <button id="btn-start" class="ms-btn w-full py-3.5 bg-[#F5B800] hover:bg-[#FFC719] text-[#121316] font-display text-lg uppercase tracking-wider leading-[1.3] cursor-pointer flex items-center justify-center gap-3">
+                    <button id="btn-start" class="ms-btn w-full py-2.5 bg-[#F5B800] hover:bg-[#FFC719] text-[#121316] font-display text-lg uppercase tracking-wider leading-[1.3] cursor-pointer flex items-center justify-center gap-3">
                         <span>BẮT ĐẦU ĐUA</span>
                         <span class="font-mono-num text-xs bg-[#121316] text-[#F5B800] px-2 py-0.5 rounded-[2px] leading-[1.3]">GO</span>
                     </button>
 
                     <div class="flex justify-between items-center text-[11px] font-condensed font-bold text-[#9CA3AF] pt-1.5 border-t border-[#2C3038] leading-[1.35]">
-                        <span>GIỮ / KÉO: TĂNG GA & LÁI</span>
-                        <span>THẢ: GIẢM TỐC</span>
+                        <span>DI CHUỘT / ← → : LÁI</span>
+                        <span>GIỮ CLICK / W / SPACE: TĂNG GA</span>
                     </div>
                 </div>
 
                 <!-- NGĂN 2: BẢNG XẾP HẠNG TRỰC TIẾP TRÊN MENU -->
-                <div id="panel-standings" class="hidden p-4 sm:p-5 space-y-3">
+                <div id="panel-standings" class="hidden p-3 space-y-2">
                     <div class="grid grid-cols-4 gap-1 bg-[#1B1D22] p-1 border border-[#3F4451] rounded-[4px]" id="menu-lb-tabs">
                         <button data-lb-mode="classic" class="menu-lb-tab active py-1.5 text-[11px] font-condensed font-extrabold uppercase leading-[1.3] bg-[#F5B800] text-[#121316] rounded-[2px] cursor-pointer">CỔ ĐIỂN</button>
                         <button data-lb-mode="30s" class="menu-lb-tab py-1.5 text-[11px] font-condensed font-extrabold uppercase leading-[1.3] text-[#9CA3AF] hover:text-[#F4F1EA] rounded-[2px] cursor-pointer">30 GIÂY</button>
@@ -363,7 +327,7 @@
                         <button data-lb-mode="60s" class="menu-lb-tab py-1.5 text-[11px] font-condensed font-extrabold uppercase leading-[1.3] text-[#9CA3AF] hover:text-[#F4F1EA] rounded-[2px] cursor-pointer">60 GIÂY</button>
                     </div>
 
-                    <div id="menu-lb-list" class="max-h-[240px] overflow-y-auto space-y-1.5 pr-1">
+                    <div id="menu-lb-list" class="max-h-[34vh] overflow-y-auto space-y-1 pr-1">
                         <!-- Render bằng JS -->
                     </div>
 
@@ -379,10 +343,6 @@
             </div>
         </div>
 
-        <!-- Footer nhỏ gọn -->
-        <div class="w-full max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2 text-[11px] font-condensed font-bold text-[#F4F1EA]/80 leading-[1.35]">
-            <span>CAO TỐC 4 LÀN • HAI CHIỀU XE CHẠY</span>
-            <span>THƯỞNG LÁCH SÁT NÚT: +50 / +75 ĐIỂM</span>
         </div>
     </div>
 
@@ -664,7 +624,7 @@ class SoundManager {
 
     toggle() {
         this.enabled = !this.enabled;
-        document.getElementById('btn-sound').textContent = this.enabled ? 'ÂM:BẬT' : 'ÂM:TẮT';
+        document.getElementById('btn-sound').textContent = this.enabled ? '🔊' : '🔇';
         if (!this.enabled && this.engineGain) {
             this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
         }
@@ -866,61 +826,6 @@ function createBrickWallTexture() {
     return tex;
 }
 
-// --- 4. TÍCH HỢP GEMINI API ĐỔI HỌA TIẾT TƯỜNG GẠCH ---
-const aiThemePresets = [
-    {
-        name: "GẠCH CÔNG NGHIỆP ĐỎ",
-        wallPrompt: "Seamless tileable dark industrial brick wall texture with warm red arcade lighting reflections, stylized 3D hyper-casual game asset, flat front view, no text"
-    },
-    {
-        name: "ĐÁ BAZAN NÚI LỬA",
-        wallPrompt: "Seamless tileable dark basalt stone and rusted iron industrial wall texture illuminated by warm fiery orange and red glow, stylized 3D game texture, flat view, no text"
-    },
-    {
-        name: "BÊ TÔNG HOÀNG HÔN",
-        wallPrompt: "Seamless tileable weathered urban brick and concrete wall texture bathed in warm crimson sunset light, clean stylized 3D game art, flat view, no text"
-    }
-];
-let currentPresetIdx = 0;
-
-async function fetchGeminiImage(promptText) {
-    const apiKey = "";
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
-
-    const payload = {
-        contents: [{
-            role: 'user',
-            parts: [{ text: promptText }]
-        }],
-        generationConfig: {
-            responseModalities: ['IMAGE'],
-            imageConfig: { aspectRatio: "1:1" }
-        }
-    };
-
-    const delays = [1000, 2000, 4000];
-    for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const result = await response.json();
-            const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-            if (part && part.inlineData && part.inlineData.data) {
-                return `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
-            }
-            return null;
-        } catch (err) {
-            if (attempt === delays.length) return null;
-            await new Promise(res => setTimeout(res, delays[attempt]));
-        }
-    }
-    return null;
-}
-
 function showToast(msg) {
     const toast = document.getElementById('toast-msg');
     toast.textContent = msg;
@@ -929,38 +834,6 @@ function showToast(msg) {
     toast._timer = setTimeout(() => {
         toast.classList.add('opacity-0');
     }, 2400);
-}
-
-let isGeneratingTheme = false;
-async function generateWallTheme() {
-    if (isGeneratingTheme) return;
-    isGeneratingTheme = true;
-
-    const spinners = [document.getElementById('ai-spinner-hud'), document.getElementById('ai-spinner-menu')];
-    spinners.forEach(s => s && s.classList.remove('hidden'));
-    showToast('ĐANG TẠO HỌA TIẾT TƯỜNG AI...');
-
-    const preset = aiThemePresets[currentPresetIdx % aiThemePresets.length];
-    currentPresetIdx++;
-
-    try {
-        const wallDataUrl = await fetchGeminiImage(preset.wallPrompt);
-        if (wallDataUrl && window.gameApp) {
-            const loader = new THREE.TextureLoader();
-            loader.load(wallDataUrl, (tex) => {
-                tex.wrapS = THREE.RepeatWrapping;
-                tex.wrapT = THREE.RepeatWrapping;
-                tex.repeat.set(40, 3);
-                window.gameApp.updateWallTexture(tex);
-            });
-            showToast(`ĐÃ ĐỔI TƯỜNG: ${preset.name}`);
-        } else {
-            showToast('GIỮ NGUYÊN HỌA TIẾT MẶC ĐỊNH');
-        }
-    } finally {
-        isGeneratingTheme = false;
-        spinners.forEach(s => s && s.classList.add('hidden'));
-    }
 }
 
 // --- 5. ENGINE ĐUA XE GIAO THÔNG VÔ TẬN 3D (THREE.JS) ---
@@ -975,14 +848,15 @@ class TrafficRaceGame {
             52,
             this.container.clientWidth / this.container.clientHeight,
             0.1,
-            550
+            420
         );
 
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, stencil: false, powerPreference: 'high-performance' });
         this.renderer.setSize(this.container.clientWidth, this.container.clientHeight);
-        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+        this.renderer.setPixelRatio(this.pixelRatio);
         this.renderer.shadowMap.enabled = true;
-        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.shadowMap.type = THREE.PCFShadowMap;
         this.container.appendChild(this.renderer.domElement);
 
         this.roadWidth = 17.5;
@@ -1018,47 +892,90 @@ class TrafficRaceGame {
         this.brickTex = createBrickWallTexture();
         this.brickTex.repeat.set(40, 3);
 
+        this._geoCache = new Map();
+        this._matCache = new Map();
+        this._carTpl = new Map();
+        this.sparkGeo = new THREE.BoxGeometry(0.24, 0.24, 0.24);
+        this.sparkMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        this._camTarget = new THREE.Vector3();
+        this._camLook = new THREE.Vector3();
         this.setupLights();
         this.buildEndlessCorridor();
         this.createPlayerCar();
         this.spawnInitialTraffic();
         this.bindEvents();
         this.updateCamera(0.016, true);
+        this.warmUp();
+    }
+
+    // --- Cache geometry / vật liệu để không tạo lại mỗi lần sinh xe (tránh giật) ---
+    _cached(map, key, make) {
+        let v = map.get(key);
+        if (!v) { v = make(); map.set(key, v); }
+        return v;
+    }
+    _box(...a) { return this._cached(this._geoCache, 'b' + a.join(','), () => new THREE.BoxGeometry(...a)); }
+    _plane(...a) { return this._cached(this._geoCache, 'p' + a.join(','), () => new THREE.PlaneGeometry(...a)); }
+    _cyl(...a) { return this._cached(this._geoCache, 'c' + a.join(','), () => new THREE.CylinderGeometry(...a)); }
+    _std(o) { return this._cached(this._matCache, 's' + JSON.stringify(o), () => new THREE.MeshStandardMaterial(o)); }
+    _basic(o) { return this._cached(this._matCache, 'm' + JSON.stringify(o), () => new THREE.MeshBasicMaterial(o)); }
+
+    getCar(variant, isOncoming) {
+        const colorIdx = Math.floor(Math.random() * 5);
+        const key = variant + '|' + (isOncoming ? 1 : 0) + '|' + (variant === 'sedan' ? colorIdx : variant === 'sports' ? colorIdx % 4 : colorIdx % 3);
+        let tpl = this._carTpl.get(key);
+        if (!tpl) {
+            tpl = this.buildCarMesh(variant, isOncoming, colorIdx);
+            this._carTpl.set(key, tpl);
+        }
+        return { mesh: tpl.mesh.clone(), width: tpl.width, length: tpl.length };
+    }
+
+    warmUp() {
+        // Dựng sẵn mọi mẫu xe, đẩy lên GPU và biên dịch shader trước khi chơi
+        const tmp = [];
+        for (const v of ['sedan', 'van', 'sports']) {
+            for (const onc of [false, true]) {
+                for (let c = 0; c < 5; c++) {
+                    const car = this.getCar(v, onc);
+                    car.mesh.position.set(0, 0, this.player.z - 20);
+                    this.scene.add(car.mesh);
+                    tmp.push(car.mesh);
+                }
+            }
+        }
+        this.renderer.compile(this.scene, this.camera);
+        this.renderer.render(this.scene, this.camera);
+        tmp.forEach(m => this.scene.remove(m));
     }
 
     setupLights() {
-        const hemiLight = new THREE.HemisphereLight(0xffedd5, 0x3f2e2e, 0.9);
+        const hemiLight = new THREE.HemisphereLight(0xffedd5, 0x5a3434, 1.05);
         this.scene.add(hemiLight);
 
         const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.05);
-        dirLight.position.set(18, 42, 20);
+        dirLight.position.set(18, 42, 30);
         dirLight.castShadow = true;
         dirLight.shadow.mapSize.width = 1024;
         dirLight.shadow.mapSize.height = 1024;
         dirLight.shadow.camera.near = 5;
-        dirLight.shadow.camera.far = 180;
-        const d = 38;
+        dirLight.shadow.camera.far = 120;
+        const d = 34;
+        this.shadowTexel = (2 * d) / 1024;
         dirLight.shadow.camera.left = -d;
         dirLight.shadow.camera.right = d;
         dirLight.shadow.camera.top = d;
         dirLight.shadow.camera.bottom = -d;
+        dirLight.shadow.bias = -0.0004;
         this.scene.add(dirLight);
         this.dirLight = dirLight;
 
-        for (let i = 0; i < 6; i++) {
-            const redLight = new THREE.PointLight(0xff2a2a, 1.65, 90);
-            redLight.position.set(i % 2 === 0 ? -9.5 : 9.5, 12, -i * 100);
-            this.scene.add(redLight);
-            this.wallLights.push(redLight);
-        }
-    }
-
-    updateWallTexture(newTex) {
-        this.brickTex = newTex;
-        this.wallMeshes.forEach(mesh => {
-            mesh.material.map = newTex;
-            mesh.material.needsUpdate = true;
-        });
+        // Trục ánh sáng để làm tròn vị trí đổ bóng theo texel (hết nhấp nháy bóng)
+        this._lOff = new THREE.Vector3(18, 42, 30);
+        this._lZ = this._lOff.clone().normalize();
+        this._lX = new THREE.Vector3(0, 1, 0).cross(this._lZ).normalize();
+        this._lY = this._lZ.clone().cross(this._lX);
+        this._lT = new THREE.Vector3();
     }
 
     buildEndlessCorridor() {
@@ -1091,28 +1008,40 @@ class TrafficRaceGame {
 
             const leftWall = new THREE.Mesh(wallGeo, wallMat);
             leftWall.position.set(-(this.roadWidth / 2 + wallThickness / 2), wallHeight / 2 - 1, 0);
-            leftWall.receiveShadow = true;
             segGroup.add(leftWall);
             this.wallMeshes.push(leftWall);
 
             const rightWall = new THREE.Mesh(wallGeo, wallMat);
             rightWall.position.set(this.roadWidth / 2 + wallThickness / 2, wallHeight / 2 - 1, 0);
-            rightWall.receiveShadow = true;
             segGroup.add(rightWall);
             this.wallMeshes.push(rightWall);
 
             for (let z = -this.segmentLength / 2 + 24; z < this.segmentLength / 2; z += 50) {
                 const pL = new THREE.Mesh(pillarGeo, pillarMat);
                 pL.position.set(-(this.roadWidth / 2 + 0.3), wallHeight / 2 - 1, z);
-                pL.castShadow = true;
-                pL.receiveShadow = true;
                 segGroup.add(pL);
 
                 const pR = new THREE.Mesh(pillarGeo, pillarMat);
                 pR.position.set(this.roadWidth / 2 + 0.3, wallHeight / 2 - 1, z);
-                pR.castShadow = true;
-                pR.receiveShadow = true;
                 segGroup.add(pR);
+            }
+
+
+            // Đèn đỏ hai bên tường (thay cho 6 PointLight nặng GPU)
+            const lampMat = new THREE.MeshBasicMaterial({ color: 0xff4a3d });
+            const glowMat = new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false });
+            const lampGeo = new THREE.BoxGeometry(0.25, 0.6, 3);
+            const glowGeo = new THREE.PlaneGeometry(10, 7);
+            for (let z = -this.segmentLength / 2 + 50; z < this.segmentLength / 2; z += 100) {
+                for (const side of [-1, 1]) {
+                    const lamp = new THREE.Mesh(lampGeo, lampMat);
+                    lamp.position.set(side * (this.roadWidth / 2 - 0.05), 12, z);
+                    segGroup.add(lamp);
+                    const glow = new THREE.Mesh(glowGeo, glowMat);
+                    glow.rotation.y = -side * Math.PI / 2;
+                    glow.position.set(side * (this.roadWidth / 2 - 0.1), 12, z);
+                    segGroup.add(glow);
+                }
             }
 
             segGroup.position.z = -s * this.segmentLength - this.segmentLength / 2 + 60;
@@ -1121,60 +1050,60 @@ class TrafficRaceGame {
         }
     }
 
-    buildCarMesh(variant = 'player', isOncoming = false) {
+    buildCarMesh(variant = 'player', isOncoming = false, colorIdx = 0) {
         const carGroup = new THREE.Group();
-        const darkTrimMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.7 });
-        const glassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.8 });
+        const darkTrimMat = this._std({ color: 0x18181b, roughness: 0.7 });
+        const glassMat = this._std({ color: 0x0f172a, roughness: 0.15, metalness: 0.8 });
 
         let length = 4.1;
         let width = 2.05;
 
         if (variant === 'player') {
-            const yellowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.32, metalness: 0.15 });
-            const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.85, 4.1), yellowMat);
+            const yellowMat = this._std({ color: 0xfacc15, roughness: 0.32, metalness: 0.15 });
+            const chassis = new THREE.Mesh(this._box(2.1, 0.85, 4.1), yellowMat);
             chassis.position.y = 0.75;
             chassis.castShadow = true;
             chassis.receiveShadow = true;
             carGroup.add(chassis);
 
-            const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.85, 2.55), yellowMat);
+            const cabin = new THREE.Mesh(this._box(1.88, 0.85, 2.55), yellowMat);
             cabin.position.set(0, 1.52, 0.25);
             cabin.castShadow = true;
             carGroup.add(cabin);
 
             for (let zOff of [-0.6, 0.25, 1.1]) {
-                const rack = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.1, 0.14), darkTrimMat);
+                const rack = new THREE.Mesh(this._box(1.94, 0.1, 0.14), darkTrimMat);
                 rack.position.set(0, 1.98, zOff);
                 carGroup.add(rack);
             }
 
-            const frontGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.68, 0.65), glassMat);
+            const frontGlass = new THREE.Mesh(this._plane(1.68, 0.65), glassMat);
             frontGlass.position.set(0, 1.52, -1.04);
             frontGlass.rotation.y = Math.PI;
             carGroup.add(frontGlass);
 
-            const rearGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 0.58), glassMat);
+            const rearGlass = new THREE.Mesh(this._plane(1.62, 0.58), glassMat);
             rearGlass.position.set(0, 1.52, 1.54);
             carGroup.add(rearGlass);
 
-            const spareTire = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.32, 20), darkTrimMat);
+            const spareTire = new THREE.Mesh(this._cyl(0.55, 0.55, 0.32, 20), darkTrimMat);
             spareTire.rotation.x = Math.PI / 2;
             spareTire.position.set(0, 1.05, 2.15);
             spareTire.castShadow = true;
             carGroup.add(spareTire);
 
             const spareRim = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.28, 0.28, 0.34, 14),
-                new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6 })
+                this._cyl(0.28, 0.28, 0.34, 14),
+                this._std({ color: 0x94a3b8, metalness: 0.6 })
             );
             spareRim.rotation.x = Math.PI / 2;
             spareRim.position.set(0, 1.05, 2.15);
             carGroup.add(spareRim);
 
-            const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2222 });
-            const tlL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.1), tailMat);
+            const tailMat = this._basic({ color: 0xff2222 });
+            const tlL = new THREE.Mesh(this._box(0.32, 0.2, 0.1), tailMat);
             tlL.position.set(-0.76, 0.85, 2.06);
-            const tlR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.1), tailMat);
+            const tlR = new THREE.Mesh(this._box(0.32, 0.2, 0.1), tailMat);
             tlR.position.set(0.76, 0.85, 2.06);
             carGroup.add(tlL, tlR);
 
@@ -1182,15 +1111,15 @@ class TrafficRaceGame {
             length = 4.9;
             width = 2.15;
             const vanColors = [0xf97316, 0xf8fafc, 0x0284c7];
-            const color = vanColors[Math.floor(Math.random() * vanColors.length)];
-            const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.45 });
+            const color = vanColors[colorIdx % vanColors.length];
+            const bodyMat = this._std({ color, roughness: 0.45 });
 
-            const cab = new THREE.Mesh(new THREE.BoxGeometry(2.05, 1.35, 1.4), bodyMat);
+            const cab = new THREE.Mesh(this._box(2.05, 1.35, 1.4), bodyMat);
             cab.position.set(0, 1.05, -1.65);
             cab.castShadow = true;
             carGroup.add(cab);
 
-            const cargo = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.85, 3.3), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 }));
+            const cargo = new THREE.Mesh(this._box(2.15, 1.85, 3.3), this._std({ color: 0xe2e8f0, roughness: 0.5 }));
             cargo.position.set(0, 1.32, 0.75);
             cargo.castShadow = true;
             carGroup.add(cargo);
@@ -1199,20 +1128,20 @@ class TrafficRaceGame {
             length = 4.0;
             width = 2.0;
             const sportColors = [0xef4444, 0xa855f7, 0x10b981, 0x18181b];
-            const color = sportColors[Math.floor(Math.random() * sportColors.length)];
-            const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.25, metalness: 0.35 });
+            const color = sportColors[colorIdx % sportColors.length];
+            const bodyMat = this._std({ color, roughness: 0.25, metalness: 0.35 });
 
-            const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.62, 4.0), bodyMat);
+            const chassis = new THREE.Mesh(this._box(2.02, 0.62, 4.0), bodyMat);
             chassis.position.y = 0.58;
             chassis.castShadow = true;
             carGroup.add(chassis);
 
-            const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.55, 2.0), glassMat);
+            const cabin = new THREE.Mesh(this._box(1.68, 0.55, 2.0), glassMat);
             cabin.position.set(0, 1.12, 0.15);
             cabin.castShadow = true;
             carGroup.add(cabin);
 
-            const spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.12, 0.3), darkTrimMat);
+            const spoiler = new THREE.Mesh(this._box(1.95, 0.12, 0.3), darkTrimMat);
             spoiler.position.set(0, 1.05, 1.82);
             carGroup.add(spoiler);
 
@@ -1220,35 +1149,35 @@ class TrafficRaceGame {
             length = 3.85;
             width = 1.98;
             const sedanColors = [0x3b82f6, 0xdc2626, 0xf8fafc, 0x64748b, 0x14b8a6];
-            const color = sedanColors[Math.floor(Math.random() * sedanColors.length)];
-            const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.2 });
+            const color = sedanColors[colorIdx % sedanColors.length];
+            const bodyMat = this._std({ color, roughness: 0.35, metalness: 0.2 });
 
-            const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.72, 3.85), bodyMat);
+            const chassis = new THREE.Mesh(this._box(1.98, 0.72, 3.85), bodyMat);
             chassis.position.y = 0.65;
             chassis.castShadow = true;
             carGroup.add(chassis);
 
-            const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.65, 2.15), bodyMat);
+            const cabin = new THREE.Mesh(this._box(1.72, 0.65, 2.15), bodyMat);
             cabin.position.set(0, 1.28, 0.1);
             cabin.castShadow = true;
             carGroup.add(cabin);
 
-            const rearGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.48), glassMat);
+            const rearGlass = new THREE.Mesh(this._plane(1.5, 0.48), glassMat);
             rearGlass.position.set(0, 1.28, 1.19);
             carGroup.add(rearGlass);
         }
 
         if (variant !== 'player') {
-            const headLightMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-            const hlL = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.22, 0.12), headLightMat);
+            const headLightMat = this._basic({ color: 0xfef08a });
+            const hlL = new THREE.Mesh(this._box(0.34, 0.22, 0.12), headLightMat);
             hlL.position.set(-0.7, 0.72, -length / 2 - 0.02);
-            const hlR = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.22, 0.12), headLightMat);
+            const hlR = new THREE.Mesh(this._box(0.34, 0.22, 0.12), headLightMat);
             hlR.position.set(0.7, 0.72, -length / 2 - 0.02);
             carGroup.add(hlL, hlR);
 
             if (isOncoming) {
-                const beamGeo = new THREE.PlaneGeometry(2.3, 6.5);
-                const beamMat = new THREE.MeshBasicMaterial({
+                const beamGeo = this._plane(2.3, 6.5);
+                const beamMat = this._basic({
                     color: 0xfef9c3,
                     transparent: true,
                     opacity: 0.24,
@@ -1260,16 +1189,16 @@ class TrafficRaceGame {
                 carGroup.add(beam);
             }
 
-            const tailMat = new THREE.MeshBasicMaterial({ color: 0xff1e1e });
-            const tlL = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.12), tailMat);
+            const tailMat = this._basic({ color: 0xff1e1e });
+            const tlL = new THREE.Mesh(this._box(0.34, 0.2, 0.12), tailMat);
             tlL.position.set(-0.7, 0.72, length / 2 + 0.02);
-            const tlR = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.12), tailMat);
+            const tlR = new THREE.Mesh(this._box(0.34, 0.2, 0.12), tailMat);
             tlR.position.set(0.7, 0.72, length / 2 + 0.02);
             carGroup.add(tlL, tlR);
         }
 
-        const wheelGeo = new THREE.CylinderGeometry(0.45, 0.45, 0.34, 16);
-        const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.85 });
+        const wheelGeo = this._cyl(0.45, 0.45, 0.34, 16);
+        const wheelMat = this._std({ color: 0x111111, roughness: 0.85 });
         const zWheel = length * 0.31;
         const xWheel = width * 0.53;
         [
@@ -1281,7 +1210,6 @@ class TrafficRaceGame {
             const w = new THREE.Mesh(wheelGeo, wheelMat);
             w.rotation.z = Math.PI / 2;
             w.position.set(wx, wy, wz);
-            w.castShadow = true;
             carGroup.add(w);
         });
 
@@ -1348,7 +1276,7 @@ class TrafficRaceGame {
             const variants = isOncoming ? ['sports', 'sedan', 'van'] : ['sedan', 'van', 'sports'];
             const variant = variants[Math.floor(Math.random() * variants.length)];
 
-            const built = this.buildCarMesh(variant, isOncoming);
+            const built = this.getCar(variant, isOncoming);
             const zOffset = spawnZ - Math.random() * 14;
             built.mesh.position.set(laneX, 0, zOffset);
             this.scene.add(built.mesh);
@@ -1384,8 +1312,8 @@ class TrafficRaceGame {
     }
 
     spawnSparks(pos) {
-        const sparkGeo = new THREE.BoxGeometry(0.24, 0.24, 0.24);
-        const sparkMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        const sparkGeo = this.sparkGeo;
+        const sparkMat = this.sparkMat;
         for (let i = 0; i < 22; i++) {
             const m = new THREE.Mesh(sparkGeo, sparkMat);
             m.position.copy(pos);
@@ -1436,8 +1364,8 @@ class TrafficRaceGame {
         const p = this.player;
         const laneLimit = this.roadWidth / 2 - 2.1;
 
-        if (this.keys.left) this.targetX -= 16 * dt;
-        if (this.keys.right) this.targetX += 16 * dt;
+        if (this.keys.left) this.targetX -= 22 * dt;
+        if (this.keys.right) this.targetX += 22 * dt;
         this.targetX = THREE.MathUtils.clamp(this.targetX, -laneLimit, laneLimit);
 
         if (p.stunTimer > 0) {
@@ -1448,8 +1376,8 @@ class TrafficRaceGame {
         } else {
             p.mesh.visible = true;
             p.spinAngle = 0;
-            p.mesh.rotation.y = THREE.MathUtils.lerp(p.mesh.rotation.y, (p.x - this.targetX) * 0.24, dt * 12);
-            p.mesh.rotation.z = THREE.MathUtils.lerp(p.mesh.rotation.z, (p.x - this.targetX) * 0.16, dt * 10);
+            p.mesh.rotation.y += ((p.x - this.targetX) * 0.24 - p.mesh.rotation.y) * (1 - Math.exp(-12 * dt));
+            p.mesh.rotation.z += ((p.x - this.targetX) * 0.16 - p.mesh.rotation.z) * (1 - Math.exp(-10 * dt));
         }
 
         const speedBonus = Math.min(22, this.elapsedRunTime * 0.35);
@@ -1458,8 +1386,8 @@ class TrafficRaceGame {
             ? 14
             : (accelerating ? (p.maxSpeed + speedBonus) : (p.minCruiseSpeed + speedBonus * 0.5));
 
-        p.speed = THREE.MathUtils.lerp(p.speed, desiredSpeed, dt * (accelerating ? 4.2 : 5.5));
-        p.x = THREE.MathUtils.lerp(p.x, this.targetX, dt * 13);
+        p.speed += (desiredSpeed - p.speed) * (1 - Math.exp(-(accelerating ? 4.2 : 5.5) * dt));
+        p.x += (this.targetX - p.x) * (1 - Math.exp(-28 * dt));
         const stepDist = p.speed * dt;
         p.z -= stepDist;
         this.distanceMeters += stepDist * 1.4;
@@ -1550,7 +1478,7 @@ class TrafficRaceGame {
     }
 
     updateCamera(dt, instant = false) {
-        const targetPos = new THREE.Vector3(
+        const targetPos = this._camTarget.set(
             this.player.x * 0.42,
             15.5,
             this.player.z + 18.5
@@ -1565,44 +1493,55 @@ class TrafficRaceGame {
         if (instant) {
             this.camera.position.copy(targetPos);
         } else {
-            this.camera.position.lerp(targetPos, dt * 8.5);
+            this.camera.position.lerp(targetPos, 1 - Math.exp(-12 * dt));
         }
 
-        const lookTarget = new THREE.Vector3(
+        this.camera.lookAt(this._camLook.set(
             this.player.x * 0.25,
             1.5,
             this.player.z - 22
-        );
-        this.camera.lookAt(lookTarget);
+        ));
 
         if (this.dirLight) {
-            this.dirLight.position.set(18, 42, this.player.z + 15);
-            this.dirLight.target.position.set(0, 0, this.player.z - 15);
+            // làm tròn tâm bóng theo texel trong không gian ánh sáng
+            const t = this._lT.set(0, 0, this.player.z - 15);
+            const T = this.shadowTexel;
+            const a = Math.round(t.dot(this._lX) / T) * T;
+            const b = Math.round(t.dot(this._lY) / T) * T;
+            const c = t.dot(this._lZ);
+            const tx = this._lX.x * a + this._lY.x * b + this._lZ.x * c;
+            const ty = this._lX.y * a + this._lY.y * b + this._lZ.y * c;
+            const tz = this._lX.z * a + this._lY.z * b + this._lZ.z * c;
+            this.dirLight.target.position.set(tx, ty, tz);
+            this.dirLight.position.set(tx + this._lOff.x, ty + this._lOff.y, tz + this._lOff.z);
             this.dirLight.target.updateMatrixWorld();
         }
     }
 
+    _setText(id, val) {
+        this._hudCache = this._hudCache || {};
+        if (this._hudCache[id] === val) return;
+        this._hudCache[id] = val;
+        const el = (this._hudEls = this._hudEls || {})[id] || (this._hudEls[id] = document.getElementById(id));
+        el.textContent = val;
+    }
+
     updateHUD() {
-        const scoreVal = Math.floor(this.score);
-        document.getElementById('score-display').textContent = String(scoreVal).padStart(5, '0');
+        this._setText('score-display', String(Math.floor(this.score)).padStart(5, '0'));
+        this._setText('hud-speed', String(Math.round(this.player.speed * 2.4)).padStart(3, '0'));
 
-        const kmh = Math.round(this.player.speed * 2.4);
-        document.getElementById('hud-speed').textContent = String(kmh).padStart(3, '0');
-        document.getElementById('hud-dist-inline').textContent = `${Math.floor(this.distanceMeters)}M`;
-
-        const comboBadge = document.getElementById('combo-badge');
-        if (this.combo > 1) {
-            comboBadge.classList.remove('hidden');
-            document.getElementById('combo-val').textContent = this.combo;
-        } else {
-            comboBadge.classList.add('hidden');
+        const showCombo = this.combo > 1;
+        if (this._comboShown !== showCombo) {
+            this._comboShown = showCombo;
+            document.getElementById('combo-badge').classList.toggle('hidden', !showCombo);
         }
+        if (showCombo) this._setText('combo-val', String(this.combo));
 
         if (this.gameMode !== 'classic') {
-            const timerEl = document.getElementById('hud-timer');
-            timerEl.textContent = `${Math.max(0, this.timeRemaining).toFixed(1)}s`;
+            this._setText('hud-timer', `${Math.max(0, this.timeRemaining).toFixed(1)}s`);
         }
     }
+
 
     startRace() {
         const nameInput = document.getElementById('player-name-input');
@@ -1635,7 +1574,6 @@ class TrafficRaceGame {
         this.spawnInitialTraffic();
         this.updateCamera(0.016, true);
 
-        document.getElementById('hud-mode-tag').textContent = MODE_SHORT_TAGS[this.gameMode];
         const timerBox = document.getElementById('timer-box');
         if (this.gameMode === 'classic') {
             timerBox.classList.add('hidden');
@@ -1674,6 +1612,7 @@ class TrafficRaceGame {
         document.getElementById('finish-screen').classList.add('hidden');
         document.getElementById('start-screen').classList.remove('hidden');
         leaderboard.renderMenuBoard(this.gameMode);
+        if (window.fitMenu) window.fitMenu();
     }
 
     endRun(reason = 'CRASH') {
@@ -1729,43 +1668,41 @@ class TrafficRaceGame {
             this.renderer.setSize(this.container.clientWidth, this.container.clientHeight);
         });
 
-        const onPointerDown = (clientX) => {
-            if (this.state !== 'RACING') return;
-            this.pointerDown = true;
-            this.lastPointerX = clientX;
-        };
-
-        const onPointerMove = (clientX) => {
-            if (!this.pointerDown || this.state !== 'RACING') return;
-            const deltaX = clientX - this.lastPointerX;
-            this.lastPointerX = clientX;
-            const sensitivity = (this.roadWidth / window.innerWidth) * 1.48;
-            this.targetX += deltaX * sensitivity;
-        };
-
-        const onPointerUp = () => {
-            this.pointerDown = false;
-        };
-
         const dom = this.renderer.domElement;
-        dom.addEventListener('mousedown', (e) => onPointerDown(e.clientX));
-        window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
-        window.addEventListener('mouseup', onPointerUp);
+        const laneStep = 3.7;
 
+        // PC: di chuột (không cần bấm, không cần kéo) -> xe bám theo vị trí con trỏ
+        window.addEventListener('mousemove', (e) => {
+            if (this.state !== 'RACING') return;
+            const lim = this.roadWidth / 2 - 2.1;
+            // khuếch đại: chỉ cần di một đoạn ngắn quanh giữa màn hình là xe quét hết đường
+            this.targetX = (e.clientX / window.innerWidth - 0.5) * 2 * lim * 2.6;
+        });
+        // Giữ chuột = tăng ga (chỉ bấm giữ, không kéo)
+        dom.addEventListener('mousedown', () => { if (this.state === 'RACING') this.pointerDown = true; });
+        window.addEventListener('mouseup', () => { this.pointerDown = false; });
+
+        // Cảm ứng: chạm nửa trái / nửa phải để sang làn
         dom.addEventListener('touchstart', (e) => {
-            if (e.touches.length > 0) onPointerDown(e.touches[0].clientX);
-        }, { passive: true });
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 0) onPointerMove(e.touches[0].clientX);
-        }, { passive: true });
-        window.addEventListener('touchend', onPointerUp);
+            if (this.state !== 'RACING' || !e.touches.length) return;
+            e.preventDefault();
+            this.targetX += (e.touches[0].clientX < window.innerWidth / 2 ? -1 : 1) * laneStep;
+        }, { passive: false });
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') this.keys.left = true;
-            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') this.keys.right = true;
-            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') this.keys.up = true;
-            if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+            const typing = e.target && e.target.tagName === 'INPUT';
+            if (!typing && (e.key === ' ' || e.key.startsWith('Arrow'))) e.preventDefault();
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { if (!typing) this.keys.left = true; }
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { if (!typing) this.keys.right = true; }
+            if (!typing && (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ')) this.keys.up = true;
+            if (e.key === 'Escape' || (!typing && (e.key === 'p' || e.key === 'P'))) {
                 if (this.state === 'RACING' || this.state === 'PAUSED') this.togglePause();
+                else if (this.state === 'FINISHED') this.returnToMenu();
+            }
+            if (e.key === 'Enter' && !e.repeat) {
+                if (this.state === 'MENU' && !document.getElementById('start-screen').classList.contains('hidden')) this.startRace();
+                else if (this.state === 'FINISHED') this.startRace();
+                else if (this.state === 'PAUSED') this.togglePause();
             }
         });
         window.addEventListener('keyup', (e) => {
@@ -1781,8 +1718,8 @@ class TrafficRaceGame {
                 document.querySelectorAll('.mode-btn').forEach(b => {
                     const active = b.dataset.mode === this.gameMode;
                     b.className = active
-                        ? 'mode-btn active bg-[#F5B800] text-[#121316] border-2 border-[#F4F1EA] rounded-[4px] p-2.5 text-left cursor-pointer transition-colors'
-                        : 'mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-2.5 text-left cursor-pointer transition-colors';
+                        ? 'mode-btn active bg-[#F5B800] text-[#121316] border-2 border-[#F4F1EA] rounded-[4px] p-1.5 text-left cursor-pointer transition-colors'
+                        : 'mode-btn bg-[#1B1D22] text-[#F4F1EA] border-2 border-[#3F4451] hover:border-[#9CA3AF] rounded-[4px] p-1.5 text-left cursor-pointer transition-colors';
                     const led = b.querySelector('.mode-led');
                     const sub = b.querySelector('.mode-sub');
                     if (led) {
@@ -1841,14 +1778,17 @@ class TrafficRaceGame {
         document.getElementById('btn-play-again').addEventListener('click', () => this.startRace());
         document.getElementById('btn-back-menu').addEventListener('click', () => this.returnToMenu());
         document.getElementById('btn-pause').addEventListener('click', () => this.togglePause());
+        document.getElementById('btn-exit').addEventListener('click', () => this.returnToMenu());
         document.getElementById('btn-resume').addEventListener('click', () => this.togglePause());
         document.getElementById('btn-pause-menu').addEventListener('click', () => this.returnToMenu());
         document.getElementById('btn-sound').addEventListener('click', () => sound.toggle());
-        document.getElementById('btn-ai-theme-hud').addEventListener('click', () => generateWallTheme());
-        document.getElementById('btn-ai-theme-menu').addEventListener('click', () => generateWallTheme());
     }
 
     step(dt) {
+        if (this._cursorState !== this.state) {
+            this._cursorState = this.state;
+            this.renderer.domElement.style.cursor = this.state === 'RACING' ? 'none' : '';
+        }
         this.updateSparks(dt);
 
         if (this.state === 'RACING') {
@@ -1893,13 +1833,49 @@ window.onload = function () {
     window.gameApp = game;
     leaderboard.renderMenuBoard('classic');
 
+    // Menu luôn vừa khít màn hình, không phải cuộn
+    const fitMenu = () => {
+        const el = document.getElementById('start-inner');
+        if (!el) return;
+        el.style.zoom = 1;
+        const avail = window.innerHeight - 24;
+        const h = el.offsetHeight;
+        el.style.zoom = h > avail && h > 0 ? Math.max(0.55, avail / h) : 1;
+    };
+    window.fitMenu = fitMenu;
+    fitMenu();
+    window.addEventListener('resize', fitMenu);
+    ['tab-setup', 'tab-standings', 'btn-back-to-setup'].forEach(id => document.getElementById(id).addEventListener('click', () => setTimeout(fitMenu, 0)));
+    document.querySelectorAll('.menu-lb-tab').forEach(t => t.addEventListener('click', () => setTimeout(fitMenu, 0)));
+
     let lastTime = performance.now();
+    let slowAcc = 0, frames = 0, tAcc = 0;
     function animate(now) {
         requestAnimationFrame(animate);
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        const raw = (now - lastTime) / 1000;
         lastTime = now;
+        const dt = Math.min(raw, 0.05);
         game.step(dt);
+
+        // Tự giảm độ phân giải nếu máy yếu (trung bình > ~24ms/khung trong 1.5s)
+        if (raw < 0.25) { tAcc += raw; frames++; }
+        if (tAcc > 1.5) {
+            const avg = tAcc / frames;
+            if (avg > 0.024 && game.pixelRatio > 0.75) {
+                game.pixelRatio = Math.max(0.75, game.pixelRatio - 0.25);
+                game.renderer.setPixelRatio(game.pixelRatio);
+                game.renderer.setSize(game.container.clientWidth, game.container.clientHeight);
+            } else if (avg > 0.024 && game.dirLight.castShadow) {
+                game.dirLight.castShadow = false;
+            }
+            tAcc = 0; frames = 0;
+        }
     }
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && game.state === 'RACING') game.togglePause();
+        lastTime = performance.now();
+    });
+    window.addEventListener('blur', () => { if (game.state === 'RACING') game.togglePause(); });
     requestAnimationFrame(animate);
 };
 </script>
