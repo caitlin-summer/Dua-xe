@@ -101,6 +101,31 @@
             box-shadow: 0 1px 0 #000000;
         }
 
+        .opt-btn { background:#1B1D22; color:#F4F1EA; border:2px solid #3F4451; border-radius:4px; padding:6px 4px; font-size:12px; font-weight:900; cursor:pointer; }
+        .opt-btn.active { background:#F5B800; color:#121316; border-color:#F4F1EA; }
+
+        /* Giao diện hồng */
+        body.theme-pink { background:#FFD9E8; }
+        .theme-pink .ms-panel { background:#FFF0F6; border-color:#E64980; border-radius:16px; box-shadow:6px 6px 0 #F783AC; }
+        .theme-pink .ms-panel-paper { background:#FFF7FA; color:#6B1E45; border-color:#E64980; border-radius:16px; box-shadow:6px 6px 0 #F783AC; }
+        .theme-pink .hazard-bar { background:repeating-linear-gradient(-45deg,#FF8FB8,#FF8FB8 8px,#FFF 8px,#FFF 16px); }
+        .theme-pink .bg-\[\#121316\], .theme-pink .bg-\[\#121316\]\/80 { background-color:#FFE3EC; }
+        .theme-pink .bg-\[\#121316\]\/85 { background-color:rgba(107,30,69,.55); }
+        .theme-pink #pause-screen { background-color:rgba(107,30,69,.55); }
+        .theme-pink .bg-\[\#1B1D22\], .theme-pink .bg-\[\#E7E3D8\] { background-color:#FFF; }
+        .theme-pink .bg-\[\#2C3038\] { background-color:#FFDEEB; }
+        .theme-pink .bg-\[\#F5B800\], .theme-pink .ms-panel .bg-\[\#F4F1EA\] { background-color:#FF8FB8; color:#4A0E2C; }
+        .theme-pink .text-\[\#F4F1EA\], .theme-pink .text-\[\#121316\], .theme-pink .text-\[\#E5E7EB\] { color:#6B1E45; }
+        .theme-pink .text-\[\#F5B800\] { color:#D6336C; }
+        .theme-pink .text-\[\#9CA3AF\], .theme-pink .text-\[\#525866\] { color:#9C4A70; }
+        .theme-pink .bg-\[\#E63946\] { background-color:#D6336C; color:#FFF; }
+        .theme-pink .bg-\[\#E63946\] span { color:#FFF; }
+        .theme-pink .border-\[\#F4F1EA\], .theme-pink .border-\[\#F4F1EA\]\/70, .theme-pink .border-\[\#121316\], .theme-pink .border-\[\#F5B800\] { border-color:#E64980; }
+        .theme-pink .border-\[\#3F4451\], .theme-pink .border-\[\#2C3038\] { border-color:#FCC2D7; }
+        .theme-pink .ms-btn, .theme-pink .ms-btn-dark { border-color:#A61E4D; box-shadow:0 3px 0 #A61E4D; border-radius:10px; }
+        .theme-pink .opt-btn { background:#FFF; color:#6B1E45; border-color:#FCC2D7; }
+        .theme-pink .opt-btn.active { background:#FF8FB8; color:#4A0E2C; border-color:#A61E4D; }
+
         /* Racing Hazard Stripe Accent */
         .hazard-bar {
             height: 6px;
@@ -301,9 +326,26 @@
                         </div>
                     </div>
 
+                    <div>
+                        <div class="font-condensed text-[11px] font-extrabold text-[#F5B800] uppercase tracking-wider leading-[1.3] mb-1.5">ĐỘ KHÓ</div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button data-level="easy" class="opt-btn level-btn active">DỄ</button>
+                            <button data-level="medium" class="opt-btn level-btn">TRUNG BÌNH</button>
+                            <button data-level="hard" class="opt-btn level-btn">KHÓ</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="font-condensed text-[11px] font-extrabold text-[#F5B800] uppercase tracking-wider leading-[1.3] mb-1.5">GIAO DIỆN</div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button data-theme-name="classic" class="opt-btn theme-btn active">ĐƯỜNG ĐUA</button>
+                            <button data-theme-name="pink" class="opt-btn theme-btn">HỒNG KẸO NGỌT</button>
+                        </div>
+                    </div>
+
                     <!-- Chỉ thị luật chơi dạng bảng thông số -->
                     <div id="mode-rule-hint" class="bg-[#1B1D22] border-l-4 border-[#F5B800] px-2.5 py-1 font-condensed text-[11px] font-semibold text-[#E5E7EB] leading-[1.35]">
-                        CỔ ĐIỂN: Chạy vô tận ghi điểm. Va chạm xe khác sẽ kết thúc lượt đua ngay lập tức.
+                        CỔ ĐIỂN: Chạy vô tận ghi điểm. Va chạm xe khác sẽ bị trừ điểm và kết thúc lượt đua.
                     </div>
 
                     <!-- Nút BẮT ĐẦU lớn tương phản cao -->
@@ -384,6 +426,7 @@
                 <!-- Thông số phụ: Chế độ, Né sát nút, Thời gian -->
                 <div class="flex flex-wrap justify-between items-center gap-2 bg-[#E7E3D8] border border-[#121316] rounded-[4px] px-3 py-2 font-condensed text-xs font-bold leading-[1.35]">
                     <span>CHẾ ĐỘ: <strong id="stat-mode" class="uppercase">CỔ ĐIỂN</strong></span>
+                    <span>MỨC: <strong id="stat-level">DỄ</strong></span>
                     <span>SÁT NÚT: <strong id="stat-nearmiss" class="font-mono-num">0</strong></span>
                     <span>THỜI GIAN: <strong id="stat-time" class="font-mono-num">0.0s</strong></span>
                 </div>
@@ -425,6 +468,7 @@
 // --- 1. QUẢN LÝ DỮ LIỆU NGƯỜI CHƠI & BẢNG XẾP HẠNG (LOCALSTORAGE) ---
 const STORAGE_KEY_NAME = 'traffic_rush_player_name_v1';
 const STORAGE_KEY_LB = 'traffic_rush_leaderboard_v1';
+const STORAGE_KEY_THEME = 'traffic_rush_theme_v1';
 
 const MODE_LABELS = {
     'classic': 'CỔ ĐIỂN',
@@ -441,11 +485,22 @@ const MODE_SHORT_TAGS = {
 };
 
 const MODE_RULES = {
-    'classic': 'CỔ ĐIỂN: Chạy vô tận ghi điểm. Va chạm xe khác sẽ kết thúc lượt đua ngay lập tức.',
-    '30s': '30 GIÂY: Ghi tối đa điểm trong 30 giây. Va chạm sẽ làm chậm xe & đặt lại hệ số nhân.',
-    '45s': '45 GIÂY: Thử thách tốc độ 45 giây. Va chạm sẽ làm chậm xe & đặt lại hệ số nhân.',
-    '60s': '60 GIÂY: Chặng đua bền bỉ 60 giây. Va chạm sẽ làm chậm xe & đặt lại hệ số nhân.'
+    'classic': 'CỔ ĐIỂN: Chạy vô tận ghi điểm. Va chạm xe khác sẽ bị trừ điểm và kết thúc lượt đua.',
+    '30s': '30 GIÂY: Ghi tối đa điểm trong 30 giây. Va chạm bị trừ điểm, làm chậm xe & đặt lại hệ số nhân.',
+    '45s': '45 GIÂY: Thử thách tốc độ 45 giây. Va chạm bị trừ điểm, làm chậm xe & đặt lại hệ số nhân.',
+    '60s': '60 GIÂY: Chặng đua bền bỉ 60 giây. Va chạm bị trừ điểm, làm chậm xe & đặt lại hệ số nhân.'
 };
+
+// Độ khó: DỄ giữ nguyên thông số cũ
+const LEVELS = {
+    easy:   { label: 'DỄ',         penalty: 200, ramp: 0,   spawn: 1,    speed: 1,    stun: 1.1 },
+    medium: { label: 'TRUNG BÌNH', penalty: 400, ramp: 0.4, spawn: 0.85, speed: 1.15, stun: 1.3 },
+    hard:   { label: 'KHÓ',        penalty: 700, ramp: 0.8, spawn: 0.7,  speed: 1.3,  stun: 1.5 }
+};
+let currentLevel = 'easy';
+
+// DỄ dùng khóa cũ để giữ bảng xếp hạng đã lưu
+const boardKey = mode => currentLevel === 'easy' ? mode : mode + '_' + currentLevel;
 
 class LeaderboardManager {
     constructor() {
@@ -453,28 +508,26 @@ class LeaderboardManager {
     }
 
     getData() {
+        let parsed = {};
         try {
-            const raw = localStorage.getItem(STORAGE_KEY_LB);
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                return {
-                    classic: Array.isArray(parsed.classic) ? parsed.classic : [],
-                    '30s': Array.isArray(parsed['30s']) ? parsed['30s'] : [],
-                    '45s': Array.isArray(parsed['45s']) ? parsed['45s'] : [],
-                    '60s': Array.isArray(parsed['60s']) ? parsed['60s'] : []
-                };
-            }
+            parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_LB)) || {};
         } catch (e) {
             console.warn('Lỗi đọc BXH:', e);
         }
-        return { classic: [], '30s': [], '45s': [], '60s': [] };
+        const data = {};
+        for (const mode of Object.keys(MODE_LABELS)) {
+            for (const key of [mode, mode + '_medium', mode + '_hard']) {
+                data[key] = Array.isArray(parsed[key]) ? parsed[key] : [];
+            }
+        }
+        return data;
     }
 
     saveScore(mode, playerName, score, nearMisses) {
         const cleanName = (playerName || '').trim().toUpperCase() || 'TAY ĐUA 01';
         const finalScore = Math.floor(score);
         const data = this.getData();
-        const list = data[mode] || [];
+        const list = data[boardKey(mode)] || [];
 
         const prevBest = list.length > 0 ? list[0].score : 0;
         const isNewRecord = finalScore > 0 && finalScore > prevBest;
@@ -498,7 +551,7 @@ class LeaderboardManager {
         const rank = rankIndex !== -1 ? rankIndex + 1 : list.length;
         const bestScore = list.length > 0 ? list[0].score : finalScore;
 
-        data[mode] = list.slice(0, 15);
+        data[boardKey(mode)] = list.slice(0, 15);
 
         try {
             localStorage.setItem(STORAGE_KEY_LB, JSON.stringify(data));
@@ -523,14 +576,14 @@ class LeaderboardManager {
         });
 
         const data = this.getData();
-        const list = (data[mode] || []).slice(0, 10);
+        const list = (data[boardKey(mode)] || []).slice(0, 10);
         const container = document.getElementById('menu-lb-list');
 
         if (list.length === 0) {
             container.innerHTML = `
                 <div class="py-8 text-center border border-dashed border-[#3F4451] rounded-[4px]">
                     <div class="font-condensed text-xs font-extrabold text-[#9CA3AF] uppercase leading-[1.35]">CHƯA CÓ DỮ LIỆU XẾP HẠNG</div>
-                    <div class="font-condensed text-xs text-[#6B7280] mt-1 leading-[1.35]">Chưa có kỷ lục ở chế độ ${MODE_LABELS[mode]}</div>
+                    <div class="font-condensed text-xs text-[#6B7280] mt-1 leading-[1.35]">Chưa có kỷ lục ở chế độ ${MODE_LABELS[mode]} // ${LEVELS[currentLevel].label}</div>
                 </div>
             `;
             return;
@@ -562,9 +615,9 @@ class LeaderboardManager {
     }
 
     renderFinishBoard(mode) {
-        document.getElementById('finish-lb-mode-title').textContent = MODE_LABELS[mode];
+        document.getElementById('finish-lb-mode-title').textContent = `${MODE_LABELS[mode]} // ${LEVELS[currentLevel].label}`;
         const data = this.getData();
-        const list = (data[mode] || []).slice(0, 10);
+        const list = (data[boardKey(mode)] || []).slice(0, 10);
         const container = document.getElementById('finish-lb-list');
 
         if (list.length === 0) {
@@ -655,7 +708,65 @@ class SoundManager {
         this.isEngineRunning = true;
     }
 
+    // Nhạc nền nhẹ: vòng hợp âm C - Am - F - G, tự lên lịch nốt trước 0.3s
+    startMusic() {
+        if (this.musicTimer || !this.ctx) return;
+        const gain = this.ctx.createGain();
+        gain.gain.value = 1;
+        gain.connect(this.ctx.destination);
+        this.musicGain = gain;
+
+        const chords = [
+            [261.63, 329.63, 392.00],
+            [220.00, 261.63, 329.63],
+            [174.61, 220.00, 261.63],
+            [196.00, 246.94, 293.66]
+        ];
+        const pattern = [0, 1, 2, 1, 0, 2, 1, 2];
+        const stepTime = 0.32;
+        let step = 0;
+        let nextTime = this.ctx.currentTime + 0.05;
+
+        const note = (freq, type, start, length, volume) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0, start);
+            g.gain.linearRampToValueAtTime(volume, start + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, start + length);
+            osc.connect(g);
+            g.connect(gain);
+            osc.start(start);
+            osc.stop(start + length + 0.02);
+        };
+
+        const schedule = () => {
+            if (nextTime < this.ctx.currentTime) nextTime = this.ctx.currentTime + 0.05;
+            while (nextTime < this.ctx.currentTime + 0.3) {
+                const chord = chords[Math.floor(step / 8) % chords.length];
+                note(chord[pattern[step % 8]] * 2, 'sine', nextTime, 0.5, 0.05);
+                if (step % 8 === 0) note(chord[0] / 2, 'triangle', nextTime, stepTime * 7, 0.07);
+                step++;
+                nextTime += stepTime;
+            }
+        };
+        schedule();
+        this.musicTimer = setInterval(schedule, 100);
+    }
+
+    stopMusic() {
+        if (!this.musicTimer) return;
+        clearInterval(this.musicTimer);
+        this.musicTimer = null;
+        const gain = this.musicGain;
+        gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.08);
+        setTimeout(() => gain.disconnect(), 500);
+    }
+
     updateEngine(speedRatio, isRacing) {
+        if (this.enabled && isRacing) this.startMusic();
+        else this.stopMusic();
         if (!this.isEngineRunning || !this.engineOsc || !this.engineGain) return;
         if (!this.enabled || !isRacing) {
             this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.08);
@@ -743,13 +854,13 @@ class SoundManager {
 const sound = new SoundManager();
 
 // --- 3. TẠO TEXTURE MẶT ĐƯỜNG 4 LÀN & TƯỜNG GẠCH ---
-function createAsphaltTexture() {
+function createAsphaltTexture(pink = false) {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
     canvas.height = 512;
     const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = '#474a50';
+    ctx.fillStyle = pink ? '#b8879d' : '#474a50';
     ctx.fillRect(0, 0, 512, 512);
 
     for (let i = 0; i < 8500; i++) {
@@ -764,7 +875,7 @@ function createAsphaltTexture() {
     const stripeHeight = 64;
     for (let y = 0; y < 512; y += stripeHeight) {
         const isRed = (y / stripeHeight) % 2 === 0;
-        ctx.fillStyle = isRed ? '#ef4444' : '#f8fafc';
+        ctx.fillStyle = isRed ? (pink ? '#f06595' : '#ef4444') : '#f8fafc';
         ctx.fillRect(0, y, curbWidth, stripeHeight);
         ctx.fillRect(512 - curbWidth, y, curbWidth, stripeHeight);
 
@@ -774,7 +885,7 @@ function createAsphaltTexture() {
     }
 
     // Vạch đôi màu vàng ngăn cách chiều ngược & chiều xuôi
-    ctx.fillStyle = '#facc15';
+    ctx.fillStyle = pink ? '#fff0f6' : '#facc15';
     ctx.fillRect(251, 0, 4, 512);
     ctx.fillRect(257, 0, 4, 512);
 
@@ -794,13 +905,13 @@ function createAsphaltTexture() {
     return tex;
 }
 
-function createBrickWallTexture() {
+function createBrickWallTexture(pink = false) {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
     canvas.height = 512;
     const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = '#332927';
+    ctx.fillStyle = pink ? '#fff0f6' : '#332927';
     ctx.fillRect(0, 0, 512, 512);
 
     const rows = 16;
@@ -814,7 +925,9 @@ function createBrickWallTexture() {
             const x = c * colW + offset;
             const y = r * rowH;
             const tone = 85 + Math.floor(Math.random() * 35);
-            ctx.fillStyle = `rgb(${tone + 25}, ${Math.floor(tone * 0.65)}, ${Math.floor(tone * 0.55)})`;
+            ctx.fillStyle = pink
+                ? `rgb(255, ${tone + 75}, ${tone + 110})`
+                : `rgb(${tone + 25}, ${Math.floor(tone * 0.65)}, ${Math.floor(tone * 0.55)})`;
             ctx.fillRect(x + 2, y + 2, colW - 4, rowH - 4);
         }
     }
@@ -952,6 +1065,7 @@ class TrafficRaceGame {
     setupLights() {
         const hemiLight = new THREE.HemisphereLight(0xffedd5, 0x5a3434, 1.05);
         this.scene.add(hemiLight);
+        this.hemiLight = hemiLight;
 
         const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.05);
         dirLight.position.set(18, 42, 30);
@@ -978,6 +1092,35 @@ class TrafficRaceGame {
         this._lT = new THREE.Vector3();
     }
 
+    applyTheme(name) {
+        const pink = name === 'pink';
+        document.body.classList.toggle('theme-pink', pink);
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.themeName === name));
+
+        this.scene.background.set(pink ? 0xffd9e8 : 0x231a1a);
+        this.scene.fog.color.set(pink ? 0xffd1e3 : 0x3a2424);
+        this.hemiLight.color.set(pink ? 0xffffff : 0xffedd5);
+        this.hemiLight.groundColor.set(pink ? 0xc97b9b : 0x5a3434);
+        this.hemiLight.intensity = pink ? 0.85 : 1.05;
+        this.dirLight.intensity = pink ? 0.6 : 1.05;
+
+        this.themeTex = this.themeTex || { classic: [this.asphaltTex, this.brickTex] };
+        if (!this.themeTex[name]) {
+            const road = createAsphaltTexture(true);
+            road.repeat.copy(this.asphaltTex.repeat);
+            const wall = createBrickWallTexture(true);
+            wall.repeat.copy(this.brickTex.repeat);
+            this.themeTex[name] = [road, wall];
+        }
+        const m = this.themeMats;
+        [m.road.map, m.wall.map] = this.themeTex[name];
+        m.pillar.color.set(pink ? 0xf783ac : 0x3b3332);
+        m.lamps.forEach(x => x.color.set(pink ? 0xffffff : 0xff4a3d));
+        m.glows.forEach(x => x.color.set(pink ? 0xff8fc0 : 0xff2a2a));
+        // cùng tham số với buildCarMesh('player') nên lấy đúng vật liệu thân xe đã cache
+        this._std({ color: 0xfacc15, roughness: 0.32, metalness: 0.15 }).color.set(pink ? 0xff5c9d : 0xfacc15);
+    }
+
     buildEndlessCorridor() {
         const roadGeo = new THREE.BoxGeometry(this.roadWidth, 1, this.segmentLength);
         const roadMat = new THREE.MeshStandardMaterial({
@@ -997,6 +1140,7 @@ class TrafficRaceGame {
 
         const pillarGeo = new THREE.BoxGeometry(1.4, wallHeight, 3.2);
         const pillarMat = new THREE.MeshStandardMaterial({ color: 0x3b3332, roughness: 0.9 });
+        this.themeMats = { road: roadMat, wall: wallMat, pillar: pillarMat, lamps: [], glows: [] };
 
         for (let s = 0; s < 2; s++) {
             const segGroup = new THREE.Group();
@@ -1030,6 +1174,8 @@ class TrafficRaceGame {
             // Đèn đỏ hai bên tường (thay cho 6 PointLight nặng GPU)
             const lampMat = new THREE.MeshBasicMaterial({ color: 0xff4a3d });
             const glowMat = new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false });
+            this.themeMats.lamps.push(lampMat);
+            this.themeMats.glows.push(glowMat);
             const lampGeo = new THREE.BoxGeometry(0.25, 0.6, 3);
             const glowGeo = new THREE.PlaneGeometry(10, 7);
             for (let z = -this.segmentLength / 2 + 50; z < this.segmentLength / 2; z += 100) {
@@ -1260,7 +1406,8 @@ class TrafficRaceGame {
             [availableLanes[i], availableLanes[j]] = [availableLanes[j], availableLanes[i]];
         }
 
-        const difficulty = Math.min(1, this.elapsedRunTime / 45);
+        const level = LEVELS[currentLevel];
+        const difficulty = Math.min(1, this.elapsedRunTime / 45 + level.ramp);
         const count = Math.random() < (0.35 + difficulty * 0.45) ? 2 : (Math.random() < difficulty * 0.4 ? 3 : 1);
 
         for (let k = 0; k < count; k++) {
@@ -1293,7 +1440,7 @@ class TrafficRaceGame {
                 width: built.width,
                 length: built.length,
                 isOncoming: isOncoming,
-                speed: speed,
+                speed: isOncoming ? speed * level.speed : speed,
                 nearMissed: false
             });
         }
@@ -1413,7 +1560,7 @@ class TrafficRaceGame {
         this.spawnTimer -= dt;
         if (this.spawnTimer <= 0) {
             this.spawnTrafficWave(p.z - 260);
-            const rate = Math.max(0.55, 1.15 - this.elapsedRunTime * 0.008);
+            const rate = Math.max(0.55, 1.15 - this.elapsedRunTime * 0.008) * LEVELS[currentLevel].spawn;
             this.spawnTimer = rate;
         }
 
@@ -1465,15 +1612,20 @@ class TrafficRaceGame {
         this.spawnSparks(this.player.mesh.position);
         this.combo = 1;
 
+        const level = LEVELS[currentLevel];
+        const lost = Math.min(Math.floor(this.score), level.penalty);
+        this.score -= lost;
+        this.updateHUD();
+
         if (this.gameMode === 'classic') {
             this.endRun('CRASH');
         } else {
-            this.player.stunTimer = 1.1;
+            this.player.stunTimer = level.stun;
             this.player.speed = 10;
             this.scene.remove(hitCar.mesh);
             const idx = this.trafficCars.indexOf(hitCar);
             if (idx !== -1) this.trafficCars.splice(idx, 1);
-            showToast('VA CHẠM // GIẢM TỐC & ĐẶT LẠI HỆ SỐ NHÂN');
+            showToast(`VA CHẠM // TRỪ ${lost} ĐIỂM`);
         }
     }
 
@@ -1642,6 +1794,7 @@ class TrafficRaceGame {
         document.getElementById('current-rank-text').textContent = `#${rank}`;
 
         document.getElementById('stat-mode').textContent = MODE_LABELS[this.gameMode];
+        document.getElementById('stat-level').textContent = LEVELS[currentLevel].label;
         document.getElementById('stat-nearmiss').textContent = this.nearMissCount;
         document.getElementById('stat-time').textContent = `${this.elapsedRunTime.toFixed(1)}s`;
 
@@ -1734,6 +1887,22 @@ class TrafficRaceGame {
                     }
                 });
                 document.getElementById('mode-rule-hint').textContent = MODE_RULES[this.gameMode];
+            });
+        });
+
+        // Chọn độ khó
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentLevel = btn.dataset.level;
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', b === btn));
+            });
+        });
+
+        // Chọn giao diện (lưu lại cho lần sau)
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.applyTheme(btn.dataset.themeName);
+                try { localStorage.setItem(STORAGE_KEY_THEME, btn.dataset.themeName); } catch (e) { console.warn('Lỗi lưu giao diện:', e); }
             });
         });
 
@@ -1831,6 +2000,7 @@ window.onload = function () {
 
     const game = new TrafficRaceGame();
     window.gameApp = game;
+    if (localStorage.getItem(STORAGE_KEY_THEME) === 'pink') game.applyTheme('pink');
     leaderboard.renderMenuBoard('classic');
 
     // Menu luôn vừa khít màn hình, không phải cuộn
